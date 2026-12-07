@@ -35,14 +35,22 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "fe00880e-58da-49a4-b407-0a012cb4124f",
             "zIndex": 0,
+            "id": "fe00880e-58da-49a4-b407-0a012cb4124f",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Client host 10.9.0.5",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "049e2b63-0b58-43e0-8d97-8ab6ffb1d0d1",
+                "6cac8761-4e23-4391-ac28-65f9089b0ef5",
+                "c654f6d2-02d2-4059-a4f4-f46d0121800f"
+              ],
+              "crossingFlows": [
+                "9e4289b1-73fd-47a7-b6c3-98c16c74dc38"
+              ]
             }
           },
           {
@@ -61,14 +69,20 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "4772167c-bbd0-415a-a83b-7ddecd33a62c",
             "zIndex": 0,
+            "id": "4772167c-bbd0-415a-a83b-7ddecd33a62c",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Untrusted network 10.9.0.0/24",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "ab88fb8b-624e-4e0a-9395-c2b25b58008e"
+              ],
+              "crossingFlows": [
+                "e0c8b3b1-bb43-46e8-a8e4-70b9c8ddd8c3"
+              ]
             }
           },
           {
@@ -87,14 +101,24 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "5245f13f-1d24-4ab8-8e97-4088ebb42a0a",
             "zIndex": 0,
+            "id": "5245f13f-1d24-4ab8-8e97-4088ebb42a0a",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "VPN server host 10.9.0.11 / 192.168.60.11",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "6eab5231-f22a-493c-b8aa-e7621ab38c84",
+                "8bb37867-8452-477f-9298-0c61d604e412",
+                "3f423bd1-eaa0-4ad4-b8c1-06841e035bae"
+              ],
+              "crossingFlows": [
+                "9e4289b1-73fd-47a7-b6c3-98c16c74dc38",
+                "e0c8b3b1-bb43-46e8-a8e4-70b9c8ddd8c3",
+                "4b6510a0-5f93-4bb4-a73b-700bcfb4f067"
+              ]
             }
           },
           {
@@ -113,14 +137,20 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "c279a1da-6688-4004-b604-9856342a339b",
             "zIndex": 0,
+            "id": "c279a1da-6688-4004-b604-9856342a339b",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Private network 192.168.60.0/24",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "c0932268-c384-4a9a-be5d-4ad1166665fd"
+              ],
+              "crossingFlows": [
+                "4b6510a0-5f93-4bb4-a73b-700bcfb4f067"
+              ]
             }
           },
           {
@@ -144,8 +174,90 @@
             },
             "visible": true,
             "shape": "actor",
-            "id": "049e2b63-0b58-43e0-8d97-8ab6ffb1d0d1",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "2562ade3-4f3f-496d-93d6-b0d60f7c2691"
+                },
+                {
+                  "group": "right",
+                  "id": "e4fb0335-bc93-4c13-a546-2c4821e5a024"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bbd034da-ca23-4586-a625-3dc4adbdd9be"
+                },
+                {
+                  "group": "left",
+                  "id": "6b765469-1bdb-4875-86cb-f5a3e9ed1fe6"
+                }
+              ]
+            },
+            "id": "049e2b63-0b58-43e0-8d97-8ab6ffb1d0d1",
             "data": {
               "type": "tm.Actor",
               "name": "Client apps (ping, iperf3)",
@@ -178,8 +290,90 @@
             },
             "visible": true,
             "shape": "process",
-            "id": "6cac8761-4e23-4391-ac28-65f9089b0ef5",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "62d9f1ad-9476-4e1b-b841-2b16207cd467"
+                },
+                {
+                  "group": "right",
+                  "id": "f01c0cb8-4887-4e92-a490-37407636ecf6"
+                },
+                {
+                  "group": "bottom",
+                  "id": "48813805-38b2-4b3c-b758-757e55e6e870"
+                },
+                {
+                  "group": "left",
+                  "id": "37ccd297-15ba-4ff2-ac64-93d70a79c802"
+                }
+              ]
+            },
+            "id": "6cac8761-4e23-4391-ac28-65f9089b0ef5",
             "data": {
               "type": "tm.Process",
               "name": "minivpn client (tun0 192.168.53.99)",
@@ -213,8 +407,90 @@
             },
             "visible": true,
             "shape": "store",
-            "id": "c654f6d2-02d2-4059-a4f4-f46d0121800f",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "41b45b1a-8e94-40fc-9f2a-cbd6c8d2fd91"
+                },
+                {
+                  "group": "right",
+                  "id": "5944dceb-8505-462d-baff-9da8cc006fa4"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5aa5f7a5-5051-40a8-8a9e-e9ae1a6b8a28"
+                },
+                {
+                  "group": "left",
+                  "id": "9bcc0bb8-4f9a-4a94-bdf7-55fcc3e52b01"
+                }
+              ]
+            },
+            "id": "c654f6d2-02d2-4059-a4f4-f46d0121800f",
             "data": {
               "type": "tm.Store",
               "name": "PSK file (client)",
@@ -276,8 +552,90 @@
             },
             "visible": true,
             "shape": "actor",
-            "id": "ab88fb8b-624e-4e0a-9395-c2b25b58008e",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7f52c762-e0e1-47e9-a219-707b775fc7e7"
+                },
+                {
+                  "group": "right",
+                  "id": "d29bd27a-ada9-4730-ba20-dd8c8c9e2905"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ef7497d9-a438-4ebe-985e-f5ba2fe4954d"
+                },
+                {
+                  "group": "left",
+                  "id": "5b7481d9-0d17-4f55-b6dc-cf1f1d368a7e"
+                }
+              ]
+            },
+            "id": "ab88fb8b-624e-4e0a-9395-c2b25b58008e",
             "data": {
               "type": "tm.Actor",
               "name": "Attacker (controls this network)",
@@ -310,8 +668,90 @@
             },
             "visible": true,
             "shape": "process",
-            "id": "6eab5231-f22a-493c-b8aa-e7621ab38c84",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "537858ef-46fd-4b65-b773-10eac257dce3"
+                },
+                {
+                  "group": "right",
+                  "id": "0e11253b-9755-4e82-89b2-4552a99e8f58"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9bdd26e4-f98b-4a6c-85ed-97e3ffe2429c"
+                },
+                {
+                  "group": "left",
+                  "id": "07f2bc56-18c4-412c-8687-abe832d67288"
+                }
+              ]
+            },
+            "id": "6eab5231-f22a-493c-b8aa-e7621ab38c84",
             "data": {
               "type": "tm.Process",
               "name": "minivpn server (tun0 192.168.53.1)",
@@ -345,8 +785,90 @@
             },
             "visible": true,
             "shape": "store",
-            "id": "8bb37867-8452-477f-9298-0c61d604e412",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bd6a6383-afcc-4020-88d3-cb2e46282e7d"
+                },
+                {
+                  "group": "right",
+                  "id": "5c11a9a2-71cf-499c-a83c-d898c8d29eba"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0e0f9636-510d-4582-89ec-a38a8a5f99e7"
+                },
+                {
+                  "group": "left",
+                  "id": "9d2ecfa4-0aae-48ec-a1a4-222ca917826f"
+                }
+              ]
+            },
+            "id": "8bb37867-8452-477f-9298-0c61d604e412",
             "data": {
               "type": "tm.Store",
               "name": "PSK file (server)",
@@ -395,8 +917,90 @@
             },
             "visible": true,
             "shape": "store",
-            "id": "3f423bd1-eaa0-4ad4-b8c1-06841e035bae",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "16187a25-e31c-474b-8054-9289fbe19437"
+                },
+                {
+                  "group": "right",
+                  "id": "11fd5db4-72f2-4a0f-b157-67d014ceeb75"
+                },
+                {
+                  "group": "bottom",
+                  "id": "69ca04e6-e6b5-41bc-a6f3-8d65515ab87e"
+                },
+                {
+                  "group": "left",
+                  "id": "f907c128-d031-4f8f-9f30-c0a246a10770"
+                }
+              ]
+            },
+            "id": "3f423bd1-eaa0-4ad4-b8c1-06841e035bae",
             "data": {
               "type": "tm.Store",
               "name": "Logs",
@@ -431,8 +1035,90 @@
             },
             "visible": true,
             "shape": "actor",
-            "id": "c0932268-c384-4a9a-be5d-4ad1166665fd",
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "d86a2096-8d48-4b5e-809f-089893417710"
+                },
+                {
+                  "group": "right",
+                  "id": "ee073270-229d-4ab6-9cd4-08394ccdac29"
+                },
+                {
+                  "group": "bottom",
+                  "id": "00f70139-85c5-4b25-aac8-995054b6e86a"
+                },
+                {
+                  "group": "left",
+                  "id": "5392d09b-0081-41eb-9406-a71f742a7471"
+                }
+              ]
+            },
+            "id": "c0932268-c384-4a9a-be5d-4ad1166665fd",
             "data": {
               "type": "tm.Actor",
               "name": "Host V 192.168.60.5",
@@ -449,14 +1135,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": "classic"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -468,25 +1153,27 @@
               "name": "IP packets",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": true,
-              "protocol": "",
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "threats": []
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
             },
-            "id": "01768eef-078e-431d-9070-3adc68c1017d",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "IP packets"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "01768eef-078e-431d-9070-3adc68c1017d",
             "source": {
               "cell": "049e2b63-0b58-43e0-8d97-8ab6ffb1d0d1"
             },
@@ -500,14 +1187,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": ""
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -519,25 +1205,27 @@
               "name": "key",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
-              "protocol": "",
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "threats": []
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
             },
-            "id": "9903a574-3671-4222-87dc-c5ab5d4c5cb1",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "key"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "9903a574-3671-4222-87dc-c5ab5d4c5cb1",
             "source": {
               "cell": "c654f6d2-02d2-4059-a4f4-f46d0121800f"
             },
@@ -551,14 +1239,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": "classic"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -570,12 +1257,13 @@
               "name": "UDP 55555 AES-GCM datagrams",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": true,
               "isBidirectional": true,
-              "protocol": "UDP",
               "isEncrypted": true,
               "isPublicNetwork": true,
+              "protocol": "UDP",
               "threats": [
                 {
                   "id": "ad3664a8-e890-405a-9e1e-a1e46e7fd944",
@@ -642,19 +1330,23 @@
                   "number": 8,
                   "score": ""
                 }
+              ],
+              "trustBoundaryIds": [
+                "fe00880e-58da-49a4-b407-0a012cb4124f",
+                "5245f13f-1d24-4ab8-8e97-4088ebb42a0a"
               ]
             },
-            "id": "9e4289b1-73fd-47a7-b6c3-98c16c74dc38",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "UDP 55555 AES-GCM datagrams"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "9e4289b1-73fd-47a7-b6c3-98c16c74dc38",
             "source": {
               "cell": "6cac8761-4e23-4391-ac28-65f9089b0ef5"
             },
@@ -668,14 +1360,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": ""
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -687,25 +1378,30 @@
               "name": "sniff, inject, replay, alter",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
-              "protocol": "UDP",
               "isEncrypted": false,
               "isPublicNetwork": true,
-              "threats": []
+              "protocol": "UDP",
+              "threats": [],
+              "trustBoundaryIds": [
+                "4772167c-bbd0-415a-a83b-7ddecd33a62c",
+                "5245f13f-1d24-4ab8-8e97-4088ebb42a0a"
+              ]
             },
-            "id": "e0c8b3b1-bb43-46e8-a8e4-70b9c8ddd8c3",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "sniff, inject, replay, alter"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "e0c8b3b1-bb43-46e8-a8e4-70b9c8ddd8c3",
             "source": {
               "cell": "ab88fb8b-624e-4e0a-9395-c2b25b58008e"
             },
@@ -724,14 +1420,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": ""
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -743,25 +1438,27 @@
               "name": "key",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
-              "protocol": "",
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "threats": []
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
             },
-            "id": "3e3179bf-4740-43b5-b359-a236f3f6ca02",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "key"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "3e3179bf-4740-43b5-b359-a236f3f6ca02",
             "source": {
               "cell": "8bb37867-8452-477f-9298-0c61d604e412"
             },
@@ -775,14 +1472,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": ""
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -794,25 +1490,27 @@
               "name": "events",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
-              "protocol": "",
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "threats": []
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
             },
-            "id": "743df3f7-fc0a-4df8-97ff-11db8926f412",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "events"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "743df3f7-fc0a-4df8-97ff-11db8926f412",
             "source": {
               "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
             },
@@ -826,14 +1524,13 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null,
                 "targetMarker": {
                   "name": "classic"
                 },
                 "sourceMarker": {
                   "name": "classic"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
@@ -845,25 +1542,30 @@
               "name": "Forwarded IP packets",
               "description": "",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": true,
-              "protocol": "",
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "threats": []
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "5245f13f-1d24-4ab8-8e97-4088ebb42a0a",
+                "c279a1da-6688-4004-b604-9856342a339b"
+              ]
             },
-            "id": "4b6510a0-5f93-4bb4-a73b-700bcfb4f067",
             "labels": [
               {
-                "position": 0.5,
                 "attrs": {
                   "label": {
                     "text": "Forwarded IP packets"
                   }
-                }
+                },
+                "position": 0.5
               }
             ],
+            "id": "4b6510a0-5f93-4bb4-a73b-700bcfb4f067",
             "source": {
               "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
             },
