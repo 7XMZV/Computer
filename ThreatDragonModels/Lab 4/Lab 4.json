@@ -271,16 +271,16 @@
           },
           {
             "position": {
-              "x": 60,
-              "y": 250
+              "x": 70,
+              "y": 210
             },
             "size": {
-              "width": 180,
-              "height": 80
+              "width": 160,
+              "height": 160
             },
             "attrs": {
               "text": {
-                "text": "minivpn client (tun0 192.168.53.99)"
+                "text": "minivpn client"
               },
               "body": {
                 "stroke": "#333333",
@@ -376,8 +376,8 @@
             "id": "6cac8761-4e23-4391-ac28-65f9089b0ef5",
             "data": {
               "type": "tm.Process",
-              "name": "minivpn client (tun0 192.168.53.99)",
-              "description": "",
+              "name": "minivpn client",
+              "description": "tun0 192.168.53.99",
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
@@ -533,11 +533,11 @@
           },
           {
             "position": {
-              "x": 360,
-              "y": 380
+              "x": 350,
+              "y": 400
             },
             "size": {
-              "width": 180,
+              "width": 200,
               "height": 70
             },
             "attrs": {
@@ -649,16 +649,16 @@
           },
           {
             "position": {
-              "x": 660,
-              "y": 250
+              "x": 670,
+              "y": 210
             },
             "size": {
-              "width": 180,
-              "height": 80
+              "width": 160,
+              "height": 160
             },
             "attrs": {
               "text": {
-                "text": "minivpn server (tun0 192.168.53.1)"
+                "text": "minivpn server"
               },
               "body": {
                 "stroke": "#333333",
@@ -754,8 +754,8 @@
             "id": "6eab5231-f22a-493c-b8aa-e7621ab38c84",
             "data": {
               "type": "tm.Process",
-              "name": "minivpn server (tun0 192.168.53.1)",
-              "description": "",
+              "name": "minivpn server",
+              "description": "tun0 192.168.53.1",
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
@@ -1254,7 +1254,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "UDP 55555 AES-GCM datagrams",
+              "name": "UDP 55555 AES-GCM",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1340,7 +1340,7 @@
               {
                 "attrs": {
                   "label": {
-                    "text": "UDP 55555 AES-GCM datagrams"
+                    "text": "UDP 55555 AES-GCM"
                   }
                 },
                 "position": 0.5
@@ -1375,7 +1375,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "sniff, inject, replay, alter",
+              "name": "sniff / inject / replay / alter",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1395,7 +1395,7 @@
               {
                 "attrs": {
                   "label": {
-                    "text": "sniff, inject, replay, alter"
+                    "text": "sniff / inject / replay / alter"
                   }
                 },
                 "position": 0.5
@@ -1411,7 +1411,15 @@
             "vertices": [
               {
                 "x": 450,
-                "y": 300
+                "y": 380
+              },
+              {
+                "x": 600,
+                "y": 380
+              },
+              {
+                "x": 700,
+                "y": 350
               }
             ]
           },
@@ -1539,7 +1547,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Forwarded IP packets",
+              "name": "IP packets (fwd)",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1559,7 +1567,7 @@
               {
                 "attrs": {
                   "label": {
-                    "text": "Forwarded IP packets"
+                    "text": "IP packets (fwd)"
                   }
                 },
                 "position": 0.5
