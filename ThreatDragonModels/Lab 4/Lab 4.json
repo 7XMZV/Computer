@@ -5,7 +5,7 @@
   "summary": {
     "title": "Lab 4",
     "owner": "",
-    "description": "",
+    "description": "Every packet crossing the untrusted network is sealed with AES-GCM. Cross-session replay is the cheapest working way into the private network.",
     "id": 0
   },
   "detail": {
@@ -13,16 +13,1960 @@
     "diagrams": [
       {
         "id": 0,
-        "title": "New generic diagram",
-        "diagramType": "Generic",
-        "placeholder": "New generic diagram description",
-        "thumbnail": "./public/content/images/thumbnail.jpg",
+        "title": "minivpn data flow",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
         "version": "2.6.2",
-        "cells": []
+        "cells": [
+          {
+            "position": {
+              "x": 20,
+              "y": 40
+            },
+            "size": {
+              "width": 260,
+              "height": 440
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Client host 10.9.0.5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "fe00880e-58da-49a4-b407-0a012cb4124f",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Client host 10.9.0.5",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 320,
+              "y": 40
+            },
+            "size": {
+              "width": 260,
+              "height": 440
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Untrusted network 10.9.0.0/24"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "4772167c-bbd0-415a-a83b-7ddecd33a62c",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Untrusted network 10.9.0.0/24",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 40
+            },
+            "size": {
+              "width": 300,
+              "height": 440
+            },
+            "attrs": {
+              "headerText": {
+                "text": "VPN server host 10.9.0.11 / 192.168.60.11"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "5245f13f-1d24-4ab8-8e97-4088ebb42a0a",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "VPN server host 10.9.0.11 / 192.168.60.11",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 960,
+              "y": 40
+            },
+            "size": {
+              "width": 240,
+              "height": 440
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Private network 192.168.60.0/24"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "c279a1da-6688-4004-b604-9856342a339b",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Private network 192.168.60.0/24",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 110
+            },
+            "size": {
+              "width": 180,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Client apps (ping, iperf3)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "049e2b63-0b58-43e0-8d97-8ab6ffb1d0d1",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Client apps (ping, iperf3)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 250
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "minivpn client (tun0 192.168.53.99)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "6cac8761-4e23-4391-ac28-65f9089b0ef5",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "minivpn client (tun0 192.168.53.99)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "root",
+              "isWebApplication": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 400
+            },
+            "size": {
+              "width": 180,
+              "height": 50
+            },
+            "attrs": {
+              "text": {
+                "text": "PSK file (client)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "c654f6d2-02d2-4059-a4f4-f46d0121800f",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "PSK file (client)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "9ce8ffbf-0d90-417e-826f-736eb67dfab2",
+                  "title": "Steal PSK key file (client)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "If the key file is readable by other users, an attacker obtains the PSK and can forge sessions.",
+                  "mitigation": "Restrict file permissions (0600, owner only); keep key outside shared paths.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "2da4206f-832e-47b4-b3f5-c7268558df6a",
+                  "title": "Offline brute-force of PSK",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "If the PSK is a dictionary word, captured handshakes allow offline guessing.",
+                  "mitigation": "Use a 256-bit random key, or a memory-hard KDF for passphrases.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": 380
+            },
+            "size": {
+              "width": 180,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Attacker (controls this network)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "ab88fb8b-624e-4e0a-9395-c2b25b58008e",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Attacker (controls this network)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 660,
+              "y": 250
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "minivpn server (tun0 192.168.53.1)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "6eab5231-f22a-493c-b8aa-e7621ab38c84",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "minivpn server (tun0 192.168.53.1)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "root",
+              "isWebApplication": false
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": 400
+            },
+            "size": {
+              "width": 120,
+              "height": 50
+            },
+            "attrs": {
+              "text": {
+                "text": "PSK file (server)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "8bb37867-8452-477f-9298-0c61d604e412",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "PSK file (server)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "080260e9-4d60-4080-9204-2fca7cd73a4f",
+                  "title": "Steal PSK key file (server)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Readable key file on the server lets an attacker impersonate any client.",
+                  "mitigation": "Restrict permissions; consider a secrets store.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 790,
+              "y": 400
+            },
+            "size": {
+              "width": 110,
+              "height": 50
+            },
+            "attrs": {
+              "text": {
+                "text": "Logs"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "3f423bd1-eaa0-4ad4-b8c1-06841e035bae",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "Logs",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1000,
+              "y": 250
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Host V 192.168.60.5"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "c0932268-c384-4a9a-be5d-4ad1166665fd",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Host V 192.168.60.5",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": "classic"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "IP packets",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "01768eef-078e-431d-9070-3adc68c1017d",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "IP packets"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "049e2b63-0b58-43e0-8d97-8ab6ffb1d0d1"
+            },
+            "target": {
+              "cell": "6cac8761-4e23-4391-ac28-65f9089b0ef5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "key",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "9903a574-3671-4222-87dc-c5ab5d4c5cb1",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "key"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "c654f6d2-02d2-4059-a4f4-f46d0121800f"
+            },
+            "target": {
+              "cell": "6cac8761-4e23-4391-ac28-65f9089b0ef5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": "classic"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "UDP 55555 AES-GCM datagrams",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "protocol": "UDP",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "threats": [
+                {
+                  "id": "ad3664a8-e890-405a-9e1e-a1e46e7fd944",
+                  "title": "Old-session replay (E4)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Datagrams captured from an earlier session are accepted in a new session, so traffic can be injected into 192.168.60.0/24 as the client. Works today.",
+                  "mitigation": "Bind a per-session key via fresh nonces/handshake transcript; reject packets from other epochs.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "90dc0cc0-fe7c-41f1-8a64-83dabfaf21a7",
+                  "title": "No certificate check in Phase 2 TLS (MITM)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An on-path attacker (ARP spoof or proxy) can MITM the handshake because the peer certificate is not verified (test E6).",
+                  "mitigation": "Verify the server certificate / pin it; fail closed on mismatch.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "fb64299c-d5c5-4504-983d-3c0a8d045faf",
+                  "title": "Same-session replay (E3)",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Replaying packets within the same session.",
+                  "mitigation": "Blocked by the sliding replay window.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "dddc876b-12e5-4be8-ae3b-92f667833403",
+                  "title": "Nonce reuse (32-bit epoch clash)",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Rare collision of the 32-bit epoch could reuse an AES-GCM nonce.",
+                  "mitigation": "Widen the epoch / use a counter-based nonce with key rotation.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "31b1851f-3b85-4551-abe4-9c7b199ddcae",
+                  "title": "Break AES-256-GCM",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Cryptanalytic break of AES-256-GCM.",
+                  "mitigation": "Infeasible; out of reach for the attacker.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "9e4289b1-73fd-47a7-b6c3-98c16c74dc38",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "UDP 55555 AES-GCM datagrams"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "6cac8761-4e23-4391-ac28-65f9089b0ef5"
+            },
+            "target": {
+              "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "sniff, inject, replay, alter",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "UDP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "threats": []
+            },
+            "id": "e0c8b3b1-bb43-46e8-a8e4-70b9c8ddd8c3",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "sniff, inject, replay, alter"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "ab88fb8b-624e-4e0a-9395-c2b25b58008e"
+            },
+            "target": {
+              "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
+            },
+            "vertices": [
+              {
+                "x": 450,
+                "y": 300
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "key",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "3e3179bf-4740-43b5-b359-a236f3f6ca02",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "key"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "8bb37867-8452-477f-9298-0c61d604e412"
+            },
+            "target": {
+              "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "events",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "743df3f7-fc0a-4df8-97ff-11db8926f412",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "events"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
+            },
+            "target": {
+              "cell": "3f423bd1-eaa0-4ad4-b8c1-06841e035bae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "classic"
+                },
+                "sourceMarker": {
+                  "name": "classic"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Forwarded IP packets",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "4b6510a0-5f93-4bb4-a73b-700bcfb4f067",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "Forwarded IP packets"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "6eab5231-f22a-493c-b8aa-e7621ab38c84"
+            },
+            "target": {
+              "cell": "c0932268-c384-4a9a-be5d-4ad1166665fd"
+            },
+            "vertices": []
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "title": "Attack tree: cross-session replay",
+        "diagramType": "STRIDE",
+        "placeholder": "Red = feasible today; green = blocked by current design; grey = out of reach",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 480,
+              "y": 40
+            },
+            "size": {
+              "width": 340,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Inject traffic into 192.168.60.0/24 as the client (OR)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ffffff"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "f4f3da4e-0b85-4782-ab0a-1e526d9c461c",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Inject traffic into 192.168.60.0/24 as the client (OR)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 190
+            },
+            "size": {
+              "width": 260,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Get the PSK (OR)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ffffff"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "0c3e20ff-d42b-4a52-972c-78b67d19bc24",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Get the PSK (OR)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "8f7e85e1-e817-4977-9765-f094d0262b0f",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f4f3da4e-0b85-4782-ab0a-1e526d9c461c"
+            },
+            "target": {
+              "cell": "0c3e20ff-d42b-4a52-972c-78b67d19bc24"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 330
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Steal the key file - possible if file is readable"
+              },
+              "body": {
+                "stroke": "#c0392b",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#f8d7da"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "d2771a40-49cd-4b4e-aafd-cf9baa1e56ff",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Steal the key file - possible if file is readable",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "d2e82656-d407-4989-8dde-48f413fb95e6",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0c3e20ff-d42b-4a52-972c-78b67d19bc24"
+            },
+            "target": {
+              "cell": "d2771a40-49cd-4b4e-aafd-cf9baa1e56ff"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 450
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Brute-force the PSK - offline if it is a word"
+              },
+              "body": {
+                "stroke": "#c0392b",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#f8d7da"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "63ce0a06-e6d8-495d-ae71-98e752cbf5d8",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Brute-force the PSK - offline if it is a word",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "0b106a78-ad4f-488e-bdb0-12f68740e0c9",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "0c3e20ff-d42b-4a52-972c-78b67d19bc24"
+            },
+            "target": {
+              "cell": "63ce0a06-e6d8-495d-ae71-98e752cbf5d8"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": 190
+            },
+            "size": {
+              "width": 260,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Forge a packet (OR, without the key)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ffffff"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "fdfff598-8552-4580-aeca-0250d0aaedc6",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Forge a packet (OR, without the key)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "e4b3ffef-c919-48ba-b0c3-97f7e5146e5e",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f4f3da4e-0b85-4782-ab0a-1e526d9c461c"
+            },
+            "target": {
+              "cell": "fdfff598-8552-4580-aeca-0250d0aaedc6"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": 330
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Break AES-256-GCM - infeasible"
+              },
+              "body": {
+                "stroke": "#777777",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ececec"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "dfbbae04-df70-4771-8c4b-16071394473c",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Break AES-256-GCM - infeasible",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "a2a544e6-ee8d-4a0b-842b-31a7521b6fad",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "fdfff598-8552-4580-aeca-0250d0aaedc6"
+            },
+            "target": {
+              "cell": "dfbbae04-df70-4771-8c4b-16071394473c"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": 450
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Wait for nonce reuse - rare: 32-bit epoch clash"
+              },
+              "body": {
+                "stroke": "#777777",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ececec"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "01bfd923-90d6-4982-a8a3-715a175d076c",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Wait for nonce reuse - rare: 32-bit epoch clash",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "6e3dc7c7-fff2-411d-b2ee-4e4f81c4df1f",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "fdfff598-8552-4580-aeca-0250d0aaedc6"
+            },
+            "target": {
+              "cell": "01bfd923-90d6-4982-a8a3-715a175d076c"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 190
+            },
+            "size": {
+              "width": 260,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Replay old packets (OR)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ffffff"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "bf413885-bfbc-4578-afb0-6c55dda38645",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Replay old packets (OR)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "f129f557-eb89-47ec-8185-67fe4e852138",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f4f3da4e-0b85-4782-ab0a-1e526d9c461c"
+            },
+            "target": {
+              "cell": "bf413885-bfbc-4578-afb0-6c55dda38645"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 330
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Same-session replay - blocked by window (E3)"
+              },
+              "body": {
+                "stroke": "#2e8b57",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#d4edda"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "9c186dc5-7800-4028-97a7-b9bcfcd085dc",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Same-session replay - blocked by window (E3)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "259e172b-91db-4f1d-a5d3-8957482e7356",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "bf413885-bfbc-4578-afb0-6c55dda38645"
+            },
+            "target": {
+              "cell": "9c186dc5-7800-4028-97a7-b9bcfcd085dc"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 450
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Old-session replay - works today (E4)"
+              },
+              "body": {
+                "stroke": "#c0392b",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#f8d7da"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "3ff1acbc-391c-451e-b682-ae066477a95a",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Old-session replay - works today (E4)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "ef2259b5-fb2c-4d23-8af9-618b052745ed",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "bf413885-bfbc-4578-afb0-6c55dda38645"
+            },
+            "target": {
+              "cell": "3ff1acbc-391c-451e-b682-ae066477a95a"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 1000,
+              "y": 190
+            },
+            "size": {
+              "width": 260,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "MITM the handshake (AND, Phase 2 TLS)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ffffff"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "efb27240-0a1d-410e-85cf-ea07f57c637e",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "MITM the handshake (AND, Phase 2 TLS)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "d740eb68-958c-48b8-a160-83d754860da7",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "f4f3da4e-0b85-4782-ab0a-1e526d9c461c"
+            },
+            "target": {
+              "cell": "efb27240-0a1d-410e-85cf-ea07f57c637e"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 1000,
+              "y": 330
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Sit on the path - ARP spoof or proxy"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#ffffff"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "7784bdfe-2ea8-4c91-8bff-86312d409fff",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Sit on the path - ARP spoof or proxy",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "78d1d1a4-83f5-4c6f-b5dd-4bc089b6de5f",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "efb27240-0a1d-410e-85cf-ea07f57c637e"
+            },
+            "target": {
+              "cell": "7784bdfe-2ea8-4c91-8bff-86312d409fff"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 1000,
+              "y": 450
+            },
+            "size": {
+              "width": 260,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "No certificate check - test in E6, fix it"
+              },
+              "body": {
+                "stroke": "#c0392b",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "fill": "#f8d7da"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "1854857d-c984-4457-8587-1cb5beac1926",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "No certificate check - test in E6, fix it",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "",
+              "isWebApplication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "threats": []
+            },
+            "id": "9834377e-807c-48d1-9058-fc337fadbb62",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "efb27240-0a1d-410e-85cf-ea07f57c637e"
+            },
+            "target": {
+              "cell": "1854857d-c984-4457-8587-1cb5beac1926"
+            },
+            "vertices": []
+          }
+        ]
       }
     ],
-    "diagramTop": 1,
+    "diagramTop": 2,
     "reviewer": "",
-    "threatTop": 0
+    "threatTop": 8
   }
 }
